@@ -1,0 +1,42 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extraire DualSound-projet-android.zip
+        run: unzip -o DualSound-projet-android.zip -d .
+
+      - name: Installer Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Installer le SDK Android
+        uses: android-actions/setup-android@v3
+
+      - name: Générer le wrapper Gradle
+        working-directory: dualsound
+        run: gradle wrapper --gradle-version 8.7
+
+      - name: Rendre gradlew exécutable
+        working-directory: dualsound
+        run: chmod +x gradlew
+
+      - name: Compiler l'APK
+        working-directory: dualsound
+        run: ./gradlew assembleDebug
+
+      - name: Uploader l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: dualsound-apk
+          path: dualsound/app/build/outputs/apk/debug/app-debug.apk
