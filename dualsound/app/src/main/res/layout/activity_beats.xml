@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Beats Studio" android:textColor="@color/text_primary" android:textSize="28sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="Importer • découper • modifier • générer" android:textColor="@color/text_secondary" android:textSize="13sp" />
+
+        <LinearLayout style="@style/BeatsCard">
+            <TextView style="@style/BeatsTitle" android:text="🎵 Musique source" />
+            <TextView android:id="@+id/txtSongInfo" style="@style/BeatsLabel" android:text="Aucune musique. Importe un fichier audio de ton téléphone ou enregistre avec le micro." />
+            <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnImport" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Importer une musique" android:textSize="12sp" />
+                <Button android:id="@+id/btnRecord" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="🎙 Enregistrer" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/BeatsCard">
+            <TextView style="@style/BeatsTitle" android:text="✂️ Découpe" />
+            <TextView android:id="@+id/txtWaveHelp" style="@style/BeatsLabel" android:text="Touche = choisir un morceau • glisser = défiler • pincer ou double-toucher = zoomer" />
+            <com.francois.dualsound.beats.WaveformView android:id="@+id/waveform" android:layout_width="match_parent" android:layout_height="170dp" android:layout_marginTop="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnPlaySong" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="▶ Musique" android:textSize="12sp" />
+                <Button android:id="@+id/btnStopSong" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="■ Stop" android:textSize="12sp" />
+                <Button android:id="@+id/btnZoomOut" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="−" android:textSize="12sp" />
+                <Button android:id="@+id/btnZoomIn" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="+" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Spinner android:id="@+id/spinSliceMode" android:layout_width="0dp" android:layout_weight="1.4" android:layout_height="48dp" />
+                <Button android:id="@+id/btnAutoSlice" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Découper auto" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnCutHere" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Couper ici" android:textSize="12sp" />
+                <Button android:id="@+id/btnRemoveCut" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Retirer la coupe" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/BeatsCard">
+            <TextView style="@style/BeatsTitle" android:text="🥁 Pads (morceaux)" />
+            <TextView android:id="@+id/txtPadsHelp" style="@style/BeatsLabel" android:text="Toucher = jouer • appui long = ajouter au séquenceur" />
+            <GridLayout android:id="@+id/padGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="4" android:layout_marginTop="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnPadPrev" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="◀ Page" android:textSize="12sp" />
+                <TextView android:id="@+id/txtPadPage" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/text_secondary" android:text="1/1" />
+                <Button android:id="@+id/btnPadNext" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Page ▶" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/BeatsCard">
+            <TextView style="@style/BeatsTitle" android:text="🎛 Modifier le morceau" />
+            <TextView android:id="@+id/txtSliceInfo" style="@style/BeatsLabel" android:text="Aucun morceau sélectionné" />
+            <TextView android:id="@+id/lbl_seekGain" style="@style/BeatsLabel" android:text="Volume" />
+            <SeekBar android:id="@+id/seekGain" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
+            <TextView android:id="@+id/lbl_seekPitch" style="@style/BeatsLabel" android:text="Hauteur" />
+            <SeekBar android:id="@+id/seekPitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="48" />
+            <TextView android:id="@+id/lbl_seekLowpass" style="@style/BeatsLabel" android:text="Filtre" />
+            <SeekBar android:id="@+id/seekLowpass" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+            <TextView android:id="@+id/lbl_seekFadeIn" style="@style/BeatsLabel" android:text="Fondu d'entrée" />
+            <SeekBar android:id="@+id/seekFadeIn" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="500" />
+            <TextView android:id="@+id/lbl_seekFadeOut" style="@style/BeatsLabel" android:text="Fondu de sortie" />
+            <SeekBar android:id="@+id/seekFadeOut" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="1000" />
+            <TextView android:id="@+id/lbl_seekEcho" style="@style/BeatsLabel" android:text="Écho" />
+            <SeekBar android:id="@+id/seekEcho" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+            <TextView style="@style/BeatsLabel" android:text="Répétition (stutter)" />
+            <Spinner android:id="@+id/spinStutter" android:layout_width="match_parent" android:layout_height="48dp" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchReverse" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="À l'envers" android:textColor="@color/text_primary" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnPreviewSlice" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="▶ Écouter" android:textSize="12sp" />
+                <Button android:id="@+id/btnResetSlice" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Réinitialiser" android:textSize="12sp" />
+                <Button android:id="@+id/btnExportSlice" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="💾 WAV" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/BeatsCard">
+            <TextView style="@style/BeatsTitle" android:text="🎹 Séquenceur &amp; générateur" />
+            <TextView android:id="@+id/lbl_seekBpm" style="@style/BeatsLabel" android:text="Tempo" />
+            <SeekBar android:id="@+id/seekBpm" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="160" />
+            <TextView android:id="@+id/lbl_seekSwing" style="@style/BeatsLabel" android:text="Swing" />
+            <SeekBar android:id="@+id/seekSwing" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="60" />
+            <TextView android:id="@+id/txtSeqHelp" style="@style/BeatsLabel" android:text="Touche une case pour l'allumer. Touche le nom d'une piste pour la changer." />
+            <com.francois.dualsound.beats.SequencerView android:id="@+id/sequencer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnPlayLoop" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="▶ Boucle" android:textSize="12sp" />
+                <Button android:id="@+id/btnStopLoop" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="■ Stop" android:textSize="12sp" />
+                <Button android:id="@+id/btnAddTrack" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="+ Piste" android:textSize="12sp" />
+                <Button android:id="@+id/btnClearSeq" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Effacer" android:textSize="12sp" />
+            </LinearLayout>
+            <TextView style="@style/BeatsLabel" android:layout_marginTop="10dp" android:text="Style à générer" />
+            <Spinner android:id="@+id/spinStyle" android:layout_width="match_parent" android:layout_height="48dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnGenDrums" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Batterie" android:textSize="12sp" />
+                <Button android:id="@+id/btnGenRemix" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Remix des morceaux" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnGenBass" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Basse" android:textSize="12sp" />
+                <Button android:id="@+id/btnGenMelody" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Mélodie" android:textSize="12sp" />
+                <Button android:id="@+id/btnGenPad" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Nappe" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnGenAll" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="✨ Tout générer" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/BeatsCard">
+            <TextView style="@style/BeatsTitle" android:text="🎚 Mélanger avec la musique" />
+            <TextView android:id="@+id/txtMixHelp" style="@style/BeatsLabel" android:text="Le rythme est calé sur le tempo et les temps détectés de la musique." />
+            <TextView android:id="@+id/lbl_seekSongVol" style="@style/BeatsLabel" android:text="Volume musique" />
+            <SeekBar android:id="@+id/seekSongVol" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+            <TextView android:id="@+id/lbl_seekBeatVol" style="@style/BeatsLabel" android:text="Volume rythme" />
+            <SeekBar android:id="@+id/seekBeatVol" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnPlayMix" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="▶ Écouter le mix" android:textSize="12sp" />
+                <Button android:id="@+id/btnStopMix" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="■ Stop" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnExportMix" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="💾 Exporter le mix" android:textSize="12sp" />
+                <Button android:id="@+id/btnExportLoop" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="💾 Exporter la boucle" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

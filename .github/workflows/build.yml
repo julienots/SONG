@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, ccr-05150493-bifaz1 ]
   workflow_dispatch:
 
 jobs:
@@ -10,9 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extraire DualSound-projet-android.zip
-        run: unzip -o DualSound-projet-android.zip -d .
 
       - name: Installer Java 17
         uses: actions/setup-java@v4
@@ -31,9 +28,9 @@ jobs:
         working-directory: dualsound
         run: chmod +x gradlew
 
-      - name: Compiler l'APK
+      - name: Compiler l'APK et lancer les tests
         working-directory: dualsound
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug testDebugUnitTest
 
       - name: Uploader l'APK
         uses: actions/upload-artifact@v4
