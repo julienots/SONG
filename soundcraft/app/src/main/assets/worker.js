@@ -1,0 +1,1 @@
+importScripts('engine.js');onmessage=e=>{try{let r=SC.render(e.data.project,e.data.rate);postMessage(r,[r.left.buffer,r.right.buffer])}catch(err){postMessage({error:err.message})}}

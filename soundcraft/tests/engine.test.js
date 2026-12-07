@@ -1,0 +1,8 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const SC=require('../app/src/main/assets/engine.js');
+const project=(layers)=>({name:'Test',duration:1,volume:.7,normalize:true,sampleRate:22050,layers});
+test('all presets render finite stereo samples',()=>{for(const p of SC.presets){let r=SC.render(project([p]));assert.equal(r.left.length,22050);assert.ok(r.left.every(Number.isFinite));assert.ok(r.left.some(x=>x!==0),p.name);assert.equal(r.clipped,0)}});
+test('determinism, mute, pan and delayed start',()=>{let p=SC.presets[0];let r=SC.render(project([{...p,start:.25,pan:-1}]));assert.ok(r.left.slice(0,5512).every(x=>x===0));assert.ok(r.right.every(x=>Math.abs(x)<1e-8));assert.deepEqual(r.left,SC.render(project([{...p,start:.25,pan:-1}])).left);assert.ok(SC.render(project([{...p,mute:true}])).left.every(x=>x===0))});
+test('WAV has valid RIFF PCM stereo header',()=>{let r=SC.render(project([SC.presets[0]]));let b=Buffer.from(SC.wav(r));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.readUInt16LE(22),2);assert.equal(b.readUInt32LE(24),22050);assert.equal(b.readUInt32LE(40),22050*4);assert.equal(b.length,44+22050*4)});
+test('invalid file rejected and numeric ranges clamped',()=>{assert.throws(()=>SC.clean({layers:[{type:'unknown'}]}));assert.equal(SC.clean({...project([]),duration:100000}).duration,60);assert.throws(()=>SC.clean({layers:Array(13).fill(SC.presets[0])}))});
